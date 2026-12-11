@@ -1,0 +1,32 @@
+#kitchen{position:absolute;inset:0;background:#f3d3a3;display:grid;place-items:center;overflow:hidden}
+.k-room{touch-action:none;width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none}
+.k-room [data-k]{cursor:pointer}
+.k-caption,.k-name{font-family:system-ui,sans-serif;fill:#5a493f;font-weight:800;pointer-events:none}
+.k-caption{font-size:13px;letter-spacing:3px}
+.k-name{font-size:17px;text-anchor:middle;paint-order:stroke;stroke:#fae7bd;stroke-width:6px;stroke-linejoin:round}
+.k-room .k-door{transform-origin:0 60px;transition:transform .26s cubic-bezier(.2,.75,.3,1);transform:scaleX(1)}
+.k-open .k-door{transform:scaleX(.22) skewY(-8deg)}
+.k-food{touch-action:none}
+.k-binding{transition:transform .13s ease-out}
+.k-lift-shadow{opacity:.13;transition:opacity .13s}
+.k-food.k-floating,.k-food.k-floating *{pointer-events:none!important}
+.k-floating .k-binding,.k-selected .k-binding{transform:translateY(-6px) scale(1.08)}
+.k-floating .k-lift-shadow,.k-selected .k-lift-shadow{opacity:.29}
+.k-selected .k-binding>circle:nth-child(2){stroke:#ac6538;stroke-width:3px}
+.k-target>ellipse:first-child{stroke:#b68736;stroke-width:6px}
+rect.k-target{fill:#ffdb7b42;stroke:#c99542;stroke-width:2;rx:21px;stroke-dasharray:5 5}
+.k-sit{transition:transform .22s}
+.k-seated{transform:translateY(9px) scaleY(.95)}
+.k-mat{visibility:hidden}
+.k-rug .k-mat{visibility:visible}
+.k-chew,.k-spark{opacity:0}
+.k-fed{animation:k-nod .66s ease-in-out}
+.k-fed .k-smile{animation:k-grin .66s ease both}
+.k-fed .k-chew{animation:k-chewing .66s ease both}
+.k-fed .k-spark{animation:k-pop .66s ease both}
+@keyframes k-nod{0%,100%{transform:translateY(0)}28%,59%{transform:translateY(3px)}81%{transform:translateY(-3px)}}
+@keyframes k-grin{0%,72%{opacity:0}74%,100%{opacity:1}}
+@keyframes k-chewing{0%,32%,68%,100%{opacity:0}12%,47%{opacity:1}}
+@keyframes k-pop{0%,59%,100%{opacity:0}81%{opacity:1}}
+#stage.kitchen-stage{height:auto;aspect-ratio:10/7;background:#f3d3a3}
+@media (prefers-reduced-motion:reduce){#kitchen *,#kitchen .k-fed *{animation:none!important;transition:none!important}}

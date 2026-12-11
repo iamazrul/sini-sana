@@ -14,7 +14,7 @@ npm run dev
 
 Buka URL yang Vite paparkan (biasanya http://localhost:5173/sini-sana/). Untuk bina versi produksi, jalankan `npm run build`, kemudian `npm run preview`.
 
-**Demo satu minit:** pilih Rumah Kita → buka peti sejuk → pilih kuih → letak atas pinggan → hidang kepada Amin → tukar pakaian di Almari → pergi ke Rumah Hana, Masjid atau Taman dari peta. Ketik objek 3D atau guna butang tindakan. Boleh seret buah dari peti sejuk ke pinggan dan hidang; jika sasaran tak sah, kedudukan asal kekal. Pilihan disimpan pada pelayar/peranti yang sama.
+**Demo satu minit:** pilih Rumah Kita → buka peti sejuk → pilih kuih → letak atas pinggan → hidang kepada Amin → tukar pakaian di Almari → pergi ke Rumah Hana, Masjid atau Taman dari peta. Dapur Rumah Kita menggunakan pelekat 2D interaktif (SVG, tanpa WebGL). Ketik atau seret makanan dari peti sejuk ke pinggan, kemudian kepada Amin atau Sara. Peti sejuk berayun, pelekat terangkat bila dipilih/diseret, dan watak mengunyah. Sasaran tak sah tidak mengubah keadaan. Butang tindakan dan pilihan kurang gerakan kekal tersedia. Peta dan lokasi lain kekal sebagai diorama 3D dengan butang tindakan sebagai pilihan sandaran. Pilihan disimpan pada pelayar/peranti yang sama.
 
 ## GitHub Pages
 

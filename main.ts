@@ -1,18 +1,20 @@
 import './style.css';
 import {fresh,restore,moveFood,locations,food,clothes,hats,type State,type Place} from './state';
 import {world,pins} from './world';
+import {kitchen} from './kitchen';
 const id=<T extends HTMLElement>(k:string)=>document.getElementById(k)! as T;
 const key='sini-sana-v1';
 let s:State;try{s=restore(localStorage.getItem(key))}catch{s=fresh()}
 let note='',selected:number|null=null,person=0,noSave=false;
 const canvas=id('canvas'),controls=id('controls'),status=id('status'),pinBar=id('pins');
 let three:ReturnType<typeof world>|undefined;try{three=world(canvas,interact)}catch{canvas.textContent='Paparan 3D tidak tersedia pada peranti ini. Pilihan di bawah masih boleh dimainkan.'}
+const room=kitchen(id('stage'),interact);
 function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{noSave=true}}
 function change(msg:string){note=msg;save();render()}
 function go(place:Place){s.place=place;selected=null;change('')}
 function action(text:string,fn:()=>void,active?:boolean){const b=document.createElement('button');b.type='button';b.textContent=text;if(active!==undefined)b.setAttribute('aria-pressed',String(active));b.onclick=fn;return b}
 function row(label:string,...elements:HTMLElement[]){const div=document.createElement('div');div.className='row';const t=document.createElement('span');t.textContent=label;div.append(t,...elements);controls.append(div)}
-function placeFood(target:'plate'|'person0'|'person1',foodId=selected){if(foodId===null||!moveFood(s,foodId,target)){note='Ambil makanan dari peti sejuk, letak di pinggan, kemudian hidang.';status.textContent=note;return}selected=null;change(target==='plate'?food[foodId]+' ada di pinggan.':food[foodId]+' dah dihidang kepada '+(target==='person0'?'Amin.':'Sara.'))}
+function placeFood(target:'plate'|'person0'|'person1',foodId=selected){if(foodId===null||!moveFood(s,foodId,target)){note='Ambil makanan dari peti sejuk, letak di pinggan, kemudian hidang.';status.textContent=note;return}selected=target==='plate'?foodId:null;change(target==='plate'?food[foodId]+' ada di pinggan.':food[foodId]+' dah dihidang kepada '+(target==='person0'?'Amin.':'Sara.'));if(target!=='plate')room.feed(target==='person0'?0:1)}
 function interact(a:string,b?:string){if(s.place==='map'&&Object.hasOwn(pins,a)){go(a as Place);return}if(a.startsWith('food')){const i=Number(a.slice(4));if(b==='plate'||b==='person0'||b==='person1'){placeFood(b,i);return}if(!b){selected=i;note=food[i]+' dipilih.';render()}return}if(b)return;
  if(a==='fridge'){s.fridge=!s.fridge;change(s.fridge?'Peti sejuk dibuka.':'Peti sejuk ditutup.')}
  if(a==='plate')placeFood('plate');
@@ -44,7 +46,8 @@ function render(){const old=document.activeElement;const focus=old instanceof HT
  }else if(s.place==='hana')row('Pintu',action('Ketuk pintu',()=>interact('knock')),action('Beri salam',()=>{s.greeting=true;change('“Waalaikumussalam!” Hana buka pintu.')}));
  else if(s.place==='mosque')row('Rak',action(s.shoes?'Turunkan selipar':'Susun selipar',()=>interact('shoes')));
  else row('Bola',action('Alihkan bola',()=>interact('ball')));
- three?.draw(s);orient();
+ const isKitchen=s.place==='home';canvas.hidden=isKitchen;id('stage').classList.toggle('kitchen-stage',isKitchen);room.draw(s,selected);
+ if(!isKitchen)three?.draw(s);orient();
  if(focus){const same=[...document.querySelectorAll<HTMLElement>('button,select')].find(x=>(x.id||x.getAttribute('aria-label')||x.textContent)===focus&&!x.hidden);if(same&&!document.contains(old))same.focus({preventScroll:true})}
 }
 canvas.addEventListener('rendered',orient);
