@@ -1,6 +1,5 @@
-import {clothes,food,type State} from './state';
+import {canCarry,validSpot,clothes,food,type State,type Point} from './state';
 import './kitchen.css';
-type Target='plate'|'person0'|'person1';
 const roomWidth=1080, roomHeight=420;
 const coords=[[84,224],[135,224],[84,277],[135,277]];
 const serving=[[436,295],[462,295],[438,319],[465,319]];
@@ -30,6 +29,7 @@ function person(i:number){
  <ellipse class="k-chew" cy="-33" rx="5" ry="5" fill="#653e45"/>
  <path class="k-spark" d="m35-66 4-9 4 9 9 4-9 3-4 9-4-9-9-3z" fill="#ffdc7d"/>
  </g>
+ <ellipse data-k="mouth${i}" class="k-mouth" cy="-33" rx="26" ry="23" fill="transparent"/>
  </g>
  <text y="91" class="k-name">${i?'Sara':'Amin'}</text></g>`;
 }
@@ -97,6 +97,10 @@ const art=`<svg class="k-room" viewBox="0 0 600 420" preserveAspectRatio="none" 
  <rect x="211" y="294" width="162" height="45" rx="17" fill="#bc7a60"/>
  <ellipse cx="292" cy="302" rx="86" ry="32" fill="#f8d9a5" stroke="#fff1ce" stroke-width="4"/>
  <g data-k="plate"><ellipse cx="291" cy="305" rx="46" ry="28" fill="#fff8e6" stroke="#c1d2af" stroke-width="5"/><ellipse cx="291" cy="305" rx="29" ry="15" fill="#f6e6cb"/></g></g>
+ <g pointer-events="none"><ellipse cx="707" cy="351" rx="59" ry="8" fill="#9b6261" opacity=".26"/>
+ <path d="M671 316v31m71-31v31" stroke="#926457" stroke-width="8" stroke-linecap="round"/>
+ <ellipse cx="707" cy="315" rx="57" ry="22" fill="#dfa67d" stroke="#fff0cf" stroke-width="4"/>
+ <ellipse cx="707" cy="310" rx="46" ry="13" fill="#f6cc98"/></g>
  <g data-k="wear" class="k-hotspot" role="button" tabindex="0" aria-label="Tukar pakaian Sara" transform="translate(942 132)">
  <rect x="0" y="0" width="107" height="132" rx="11" fill="#b98168" stroke="#fff0cf" stroke-width="5"/>
  <rect x="10" y="12" width="86" height="109" rx="8" fill="#f3d1a0"/>
@@ -118,19 +122,20 @@ const art=`<svg class="k-room" viewBox="0 0 600 420" preserveAspectRatio="none" 
  <g class="k-foods">${snacks.map((p,i)=>`<g data-k="food${i}" aria-label="${food[i]}" class="k-food"><ellipse class="k-lift-shadow" cy="15" rx="20" ry="5" fill="#644b58"/><g class="k-binding"><circle r="23" fill="transparent"/><circle r="19" fill="#fff9e5"/>${p}</g></g>`).join('')}</g>
  </svg>`;
 
-export function kitchen(parent:HTMLElement, onAction:(action:string,target?:string)=>void){
+export function kitchen(parent:HTMLElement, onAction:(action:string,target?:string,point?:Point)=>void){
  const root=document.createElement('div');root.id='kitchen';root.hidden=true;root.innerHTML=art+
-  '<div class="k-hint" aria-hidden="true">↔ Leret untuk teroka · Sentuh untuk bermain</div>';
+  '<div class="k-hint" aria-hidden="true">↔ Leret untuk teroka · Sentuh untuk bermain</div><div class="k-pocket" hidden aria-hidden="true"></div>';
  parent.append(root);
  const svg=root.querySelector('svg')!;
  const nodes=[...root.querySelectorAll<SVGGElement>('.k-food')];
  const bob=[...root.querySelectorAll<SVGGElement>('[data-bob]')];
  const hint=root.querySelector<HTMLElement>('.k-hint')!;
+ const pocket=root.querySelector<HTMLElement>('.k-pocket')!;
  let s:State,chosen:number|null=null;
  let left=0,span=600,tall=420,sky=0,lastTime=0,frame=0,avoidClick=false,hintTimer=0;
  type Gesture={id:number|null; x:number; y:number; mx:number; my:number; left:number; pointer:number; active:boolean};
  let from:Gesture|null=null;
- const valid=(i:number,t:Target)=>t==='plate'?s.meals[i]===0&&s.fridge:s.meals[i]===1;
+
  const clamp=(n:number,min:number,max:number)=>Math.min(max,Math.max(min,n));
  function updateView(x:number){
   left=clamp(x,0,roomWidth-span);
@@ -152,16 +157,19 @@ export function kitchen(parent:HTMLElement, onAction:(action:string,target?:stri
  });
  function targets(i:number|null){
   root.querySelectorAll('.k-target').forEach(e=>e.classList.remove('k-target'));
-  if(i!==null&&s.meals[i]<2)root.querySelectorAll('[data-k="plate"],[data-k^="person"]').forEach(e=>{if(valid(i,e.getAttribute('data-k') as Target))e.classList.add('k-target')});
+  if(i!==null&&canCarry(s,i))root.querySelectorAll('.k-mouth').forEach(e=>e.classList.add('k-target'));
  }
  function sync(){
   if(!s)return;
   root.classList.toggle('k-open',s.fridge);root.classList.toggle('k-rug',s.mat);
   targets(chosen);
+  pocket.hidden=chosen===null;
+  pocket.innerHTML=chosen===null?'':`<svg viewBox="-23 -23 46 46" width="35" height="35" aria-hidden="true">${snacks[chosen]}</svg><span>${food[chosen]} di tangan</span>`;
+  if(chosen!==null)hint.hidden=true;
   root.querySelector('[data-wardrobe-color]')!.setAttribute('fill',clothing[(s.outfits[1]+1)%clothing.length]);
   nodes.forEach((e,i)=>{
-   const at=s.meals[i], [x,y]=(at===1?serving:coords)[i];
-   e.style.display=at>=2||(at===0&&!s.fridge)?'none':'';
+   const at=s.meals[i], [x,y]=at===1?(s.foodPositions[i]??serving[i]):coords[i];
+   e.style.display=i===chosen||at>=2||(at===0&&!s.fridge)?'none':'';
    e.setAttribute('transform',`translate(${x} ${y})`);e.classList.toggle('k-selected',i===chosen);e.classList.remove('k-floating');
   });
   for(let i=0;i<2;i++){
@@ -180,15 +188,28 @@ export function kitchen(parent:HTMLElement, onAction:(action:string,target?:stri
   if(frame)cancelAnimationFrame(frame);frame=0;lastTime=0;
   if(pointer!==undefined&&svg.hasPointerCapture(pointer))svg.releasePointerCapture(pointer);
  }
+ function worldPoint(cx:number,cy:number):Point{
+  const r=svg.getBoundingClientRect();
+  return [left+(cx-r.left)/r.width*span,sky+(cy-r.top)/r.height*tall];
+ }
+ function tryDrop(i:number,cx:number,cy:number,t:string|null|undefined){
+  if(!canCarry(s,i))return;
+  const r=svg.getBoundingClientRect();
+  if(cx<r.left||cx>r.right||cy<r.top||cy>r.bottom)return;
+  if(t==='mouth0'||t==='mouth1'){onAction('food'+i,t);return}
+  if(t?.startsWith('person'))return;
+  const p=worldPoint(cx,cy);
+  if(validSpot(p))onAction('food'+i,'drop',p);
+ }
  function stop(e:PointerEvent,drop:boolean){
   if(!from||from.pointer!==e.pointerId)return;
   const a=from;resetGesture();
   if(!a.active)return;
   avoidClick=true;setTimeout(()=>{avoidClick=false},0);
   if(a.id===null)return;
-  const t=drop?hit(e.clientX,e.clientY):null;
+  const t=drop?hit(e.clientX,e.clientY):undefined;
   sync();
-  if((t==='plate'||t==='person0'||t==='person1')&&valid(a.id,t))onAction('food'+a.id,t);
+  if(drop)tryDrop(a.id,e.clientX,e.clientY,t);
  }
  function dragPosition(a:Gesture){
   if(a.id===null)return;
@@ -212,7 +233,12 @@ export function kitchen(parent:HTMLElement, onAction:(action:string,target?:stri
  }
  svg.addEventListener('click',e=>{
   const a=(e.target as Element).closest('[data-k]')?.getAttribute('data-k');
-  if(a&&!avoidClick)onAction(a);
+  if(avoidClick)return;
+  if(chosen!==null&&a!=='exit'){
+   tryDrop(chosen,e.clientX,e.clientY,a);
+   return;
+  }
+  if(a)onAction(a.startsWith('mouth')?'person'+a.slice(-1):a);
  });
  svg.addEventListener('keydown',e=>{
   if(e.key!=='Enter'&&e.key!==' ')return;
@@ -222,7 +248,7 @@ export function kitchen(parent:HTMLElement, onAction:(action:string,target?:stri
  svg.addEventListener('pointerdown',e=>{
   if(!e.isPrimary||e.button!==0||from)return;
   const a=(e.target as Element).closest('[data-k]')?.getAttribute('data-k');
-  from={id:a?.startsWith('food')?Number(a.slice(4)):null,x:e.clientX,y:e.clientY,mx:e.clientX,my:e.clientY,left,pointer:e.pointerId,active:false};
+  from={id:chosen===null&&a?.startsWith('food')?Number(a.slice(4)):null,x:e.clientX,y:e.clientY,mx:e.clientX,my:e.clientY,left,pointer:e.pointerId,active:false};
  });
  svg.addEventListener('pointermove',e=>{
   if(!from||from.pointer!==e.pointerId)return;

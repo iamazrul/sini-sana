@@ -37,3 +37,6 @@ html.k-play main{display:block;padding:0;margin:0;max-width:none}
 .k-hotspot:focus-visible{outline:3px solid #874824;outline-offset:4px}
 .k-hint{position:absolute;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);max-width:calc(100% - 24px);padding:7px 12px;border-radius:16px;background:#17483e;color:#fff3d7;font-size:13px;pointer-events:none;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){#kitchen *,#kitchen .k-fed *{animation:none!important;transition:none!important}}
+
+.k-mouth.k-target{stroke:#fff5ce;stroke-width:3;stroke-dasharray:5 4}
+.k-pocket{position:absolute;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:5px;padding:3px 11px 3px 5px;border-radius:22px;background:#fff2d2;box-shadow:0 2px 6px #6b41334a;color:#173d35;font-size:13px;white-space:nowrap;pointer-events:none}
