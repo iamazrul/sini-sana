@@ -35,7 +35,7 @@ function person(i:number){
 }
 const art=`<svg class="k-room" viewBox="0 0 600 420" preserveAspectRatio="none" role="group" aria-label="Dapur Rumah Kita, gaya pelekat 2D" xmlns="http://www.w3.org/2000/svg">
  <defs><pattern id="ktile" width="48" height="43" patternUnits="userSpaceOnUse"><path d="M0 42H48M47 0V42" fill="none" stroke="#93b9a5" opacity=".25"/></pattern><pattern id="kwood" width="96" height="75" patternUnits="userSpaceOnUse"><path d="M0 74h96m-1-74v74" fill="none" stroke="#c98771" opacity=".24"/></pattern></defs>
- <rect width="1080" height="420" fill="#f3d3a3"/>
+ <rect x="0" y="-500" width="1080" height="970" fill="#f3d3a3"/><rect x="0" y="419" width="1080" height="500" fill="#eab091"/><rect x="0" y="419" width="1080" height="500" fill="url(#kwood)"/>
  <path d="M0 50 49 72V270L0 300Z" fill="#b1d3b9"/><path d="M49 72H1080V269H49Z" fill="#d8e7c9"/><path d="M49 72H1080V269H49Z" fill="url(#ktile)"/>
  <path d="M0 300 49 269H1080V420H0Z" fill="#eab091"/><path d="M0 300 49 269H1080V420H0Z" fill="url(#kwood)"/>
  <path d="M0 53H1080V63H0Z" fill="#fff0cf" opacity=".65"/>
@@ -57,6 +57,12 @@ const art=`<svg class="k-room" viewBox="0 0 600 420" preserveAspectRatio="none" 
  <path d="m34 44 5-11 5 11 11 5-11 5-5 11-5-11-11-5z" fill="#fff1b5"/>
  <circle cx="64" cy="36" r="5" fill="#83a997"/><circle cx="25" cy="75" r="4" fill="#e68b85"/>
  </g></g>
+ <g data-k="exit" class="k-hotspot" role="button" tabindex="0" aria-label="Kembali ke peta" transform="translate(179 88)">
+ <rect x="-4" y="-2" width="73" height="57" rx="10" fill="#cc9a70" opacity=".48"/>
+ <rect x="-4" y="-6" width="73" height="57" rx="10" fill="#fff1cd" stroke="#ad795f" stroke-width="3"/>
+ <path d="m8 17 16-10 18 8 17-7v24l-16 8-19-8-16 8z" fill="#9fc7a1" stroke="#658d78" stroke-width="2" stroke-linejoin="round"/>
+ <path d="m19 18-6 7 6 6m-6-6h23" fill="none" stroke="#3e695a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+ </g>
  <g transform="translate(625 88)">
  <path d="M0 4v181" stroke="#fff0cf" stroke-width="11" stroke-linecap="round"/>
  <path d="M11 6v181" stroke="#9fbdab" stroke-width="3" opacity=".65"/>
@@ -66,7 +72,7 @@ const art=`<svg class="k-room" viewBox="0 0 600 420" preserveAspectRatio="none" 
  <circle cx="202" cy="17" r="12" fill="#fff1b2"/>
  <path d="M116 41q31-31 58 11 23-30 50-24v40H116Z" fill="#7da280"/>
  <path d="M137 68q33-27 57-23 17 3 30-4v27z" fill="#5a8e78"/>
- <g transform="translate(383 150)">
+ <g transform="translate(35 150)">
  <ellipse cy="83" rx="35" ry="8" fill="#cb8d75" opacity=".45"/>
  <path d="M0 35q-12-41 4-70 21 13 5 44Q23-14 40-4 36 17 13 24L9 44M0 35q2-30-30-33-3 23 30 33" fill="#779f7d"/>
  <path d="M-24 39h48l-7 36q-17 9-34 0z" fill="#d38c70" stroke="#ffebc4" stroke-width="4"/>
@@ -91,7 +97,22 @@ const art=`<svg class="k-room" viewBox="0 0 600 420" preserveAspectRatio="none" 
  <rect x="211" y="294" width="162" height="45" rx="17" fill="#bc7a60"/>
  <ellipse cx="292" cy="302" rx="86" ry="32" fill="#f8d9a5" stroke="#fff1ce" stroke-width="4"/>
  <g data-k="plate"><ellipse cx="291" cy="305" rx="46" ry="28" fill="#fff8e6" stroke="#c1d2af" stroke-width="5"/><ellipse cx="291" cy="305" rx="29" ry="15" fill="#f6e6cb"/></g></g>
- <g class="k-mat" transform="translate(378 0)" opacity=".85"><path d="M375 360h52l17 27h-79z" fill="#9eb9ae"/><path d="M382 365h39l9 15h-54z" fill="none" stroke="#f8e1bd" stroke-width="2"/></g>
+ <g data-k="wear" class="k-hotspot" role="button" tabindex="0" aria-label="Tukar pakaian Sara" transform="translate(942 132)">
+ <rect x="0" y="0" width="107" height="132" rx="11" fill="#b98168" stroke="#fff0cf" stroke-width="5"/>
+ <rect x="10" y="12" width="86" height="109" rx="8" fill="#f3d1a0"/>
+ <path d="M16 45h75" stroke="#b68369" stroke-width="4" stroke-linecap="round"/>
+ <path d="M39 46v-9a7 7 0 1 1 11 5l-2 5" fill="none" stroke="#896458" stroke-width="3" stroke-linecap="round"/>
+ <path data-wardrobe-color d="m36 48-15 14 9 17 9-6-2 33h35l-2-33 9 6 9-17-15-14-10 3q-9 14-18 0Z" fill="#62a99e" stroke="#fff0cd" stroke-width="2" stroke-linejoin="round"/>
+ </g>
+ <g data-k="hat" class="k-hotspot" role="button" tabindex="0" aria-label="Tukar aksesori kepala Sara" transform="translate(960 108)">
+ <rect width="75" height="37" rx="10" fill="transparent"/>
+ <path d="M14 27V15q24-14 48 0v12Z" fill="#fff1ce" stroke="#ad795f" stroke-width="3"/>
+ </g>
+ <g data-k="mat" class="k-hotspot" role="button" tabindex="0" aria-label="Buka atau lipat sejadah" transform="translate(400 0)">
+ <rect x="366" y="349" width="80" height="53" rx="12" fill="transparent"/>
+ <g class="k-rolled"><path d="M383 372h43" stroke="#94aea3" stroke-width="11" stroke-linecap="round"/><path d="M387 367v11m30-11v11" stroke="#e5ceaa" stroke-width="3"/><circle cx="426" cy="372" r="5" stroke="#587f70" stroke-width="2" fill="#c4d3b7"/></g>
+ </g>
+ <g class="k-mat" transform="translate(400 0)" opacity=".85"><path d="M375 360h52l17 27h-79z" fill="#9eb9ae"/><path d="M382 365h39l9 15h-54z" fill="none" stroke="#f8e1bd" stroke-width="2"/></g>
  <g class="k-cat" transform="translate(671 365)"><ellipse cy="16" rx="27" ry="6" fill="#ca8b76"/><path d="M5 12q22 2 20-13" fill="none" stroke="#d48665" stroke-width="8" stroke-linecap="round"/><ellipse cy="7" rx="20" ry="11" fill="#de956f"/><path d="m-19 2 2-17 8 6 9-5 3 15q-7 12-22 1" fill="#df9c76"/><path d="M-14 0h2m6 0h2" stroke="#694958" stroke-width="2" stroke-linecap="round"/></g>
  ${person(0)}${person(1)}
  <g class="k-foods">${snacks.map((p,i)=>`<g data-k="food${i}" aria-label="${food[i]}" class="k-food"><ellipse class="k-lift-shadow" cy="15" rx="20" ry="5" fill="#644b58"/><g class="k-binding"><circle r="23" fill="transparent"/><circle r="19" fill="#fff9e5"/>${p}</g></g>`).join('')}</g>
@@ -99,34 +120,36 @@ const art=`<svg class="k-room" viewBox="0 0 600 420" preserveAspectRatio="none" 
 
 export function kitchen(parent:HTMLElement, onAction:(action:string,target?:string)=>void){
  const root=document.createElement('div');root.id='kitchen';root.hidden=true;root.innerHTML=art+
-  '<nav class="k-nav" aria-label="Lihat bahagian Rumah Kita"><button type="button" data-zone="0">Dapur</button><button type="button" data-zone="1">Meja makan</button><button type="button" data-zone="2">Ruang tamu</button></nav>';
+  '<div class="k-hint" aria-hidden="true">↔ Leret untuk teroka · Sentuh untuk bermain</div>';
  parent.append(root);
  const svg=root.querySelector('svg')!;
  const nodes=[...root.querySelectorAll<SVGGElement>('.k-food')];
  const bob=[...root.querySelectorAll<SVGGElement>('[data-bob]')];
- const zoneButtons=[...root.querySelectorAll<HTMLButtonElement>('[data-zone]')];
- const anchors=[167,452,917];
+ const hint=root.querySelector<HTMLElement>('.k-hint')!;
  let s:State,chosen:number|null=null;
- let left=0,span=600,lastTime=0,frame=0,avoidClick=false;
+ let left=0,span=600,tall=420,sky=0,lastTime=0,frame=0,avoidClick=false,hintTimer=0;
  type Gesture={id:number|null; x:number; y:number; mx:number; my:number; left:number; pointer:number; active:boolean};
  let from:Gesture|null=null;
  const valid=(i:number,t:Target)=>t==='plate'?s.meals[i]===0&&s.fridge:s.meals[i]===1;
  const clamp=(n:number,min:number,max:number)=>Math.min(max,Math.max(min,n));
- function zoneLeft(i:number){return i===0?0:i===2?roomWidth-span:clamp(anchors[i]-span/2,0,roomWidth-span)}
  function updateView(x:number){
   left=clamp(x,0,roomWidth-span);
-  svg.setAttribute('viewBox',`${left} 0 ${span} ${roomHeight}`);
-  const nearest=anchors.reduce((best,_,i)=>Math.abs(zoneLeft(i)-left)<Math.abs(zoneLeft(best)-left)?i:best,0);
-  zoneButtons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===nearest)));
+  svg.setAttribute('viewBox',`${left} ${sky} ${span} ${tall}`);
  }
  function resize(){
-  const {width,height}=svg.getBoundingClientRect();if(width<=0||height<=0)return;
+  const {width,height}=svg.getBoundingClientRect();if(!width||!height)return;
   const center=left===0?0:left+span/2;
-  span=Math.min(roomWidth,roomHeight*width/height);
+  const ratio=width/height;
+  tall=Math.max(roomHeight,Math.min(700,350/ratio));
+  span=Math.min(roomWidth,tall*ratio);
+  sky=(roomHeight-tall)/2;
   updateView(center===0?0:center-span/2);
  }
  const observer=new ResizeObserver(resize);observer.observe(svg);
- zoneButtons.forEach((button,i)=>button.addEventListener('click',()=>{if(!from)updateView(zoneLeft(i))}));
+ svg.addEventListener('keydown',e=>{
+  if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+  e.preventDefault();updateView(left+(e.key==='ArrowLeft'?-1:1)*span*.45);
+ });
  function targets(i:number|null){
   root.querySelectorAll('.k-target').forEach(e=>e.classList.remove('k-target'));
   if(i!==null&&s.meals[i]<2)root.querySelectorAll('[data-k="plate"],[data-k^="person"]').forEach(e=>{if(valid(i,e.getAttribute('data-k') as Target))e.classList.add('k-target')});
@@ -135,6 +158,7 @@ export function kitchen(parent:HTMLElement, onAction:(action:string,target?:stri
   if(!s)return;
   root.classList.toggle('k-open',s.fridge);root.classList.toggle('k-rug',s.mat);
   targets(chosen);
+  root.querySelector('[data-wardrobe-color]')!.setAttribute('fill',clothing[(s.outfits[1]+1)%clothing.length]);
   nodes.forEach((e,i)=>{
    const at=s.meals[i], [x,y]=(at===1?serving:coords)[i];
    e.style.display=at>=2||(at===0&&!s.fridge)?'none':'';
@@ -171,7 +195,7 @@ export function kitchen(parent:HTMLElement, onAction:(action:string,target?:stri
   const {width,height,left:edge,top}=svg.getBoundingClientRect();
   if(!width||!height)return;
   const x=left+clamp((a.mx-edge)/width*span,12,span-12);
-  const y=clamp((a.my-top)/height*roomHeight,19,roomHeight-12);
+  const y=sky+clamp((a.my-top)/height*tall,19,tall-12);
   nodes[a.id].setAttribute('transform',`translate(${x} ${y})`);
  }
  function edgePan(now:number){
@@ -190,10 +214,15 @@ export function kitchen(parent:HTMLElement, onAction:(action:string,target?:stri
   const a=(e.target as Element).closest('[data-k]')?.getAttribute('data-k');
   if(a&&!avoidClick)onAction(a);
  });
+ svg.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  const a=(e.target as Element).closest('.k-hotspot')?.getAttribute('data-k');
+  if(a){e.preventDefault();onAction(a)}
+ });
  svg.addEventListener('pointerdown',e=>{
   if(!e.isPrimary||e.button!==0||from)return;
   const a=(e.target as Element).closest('[data-k]')?.getAttribute('data-k');
-  if(!a||a.startsWith('food'))from={id:a?Number(a.slice(4)):null,x:e.clientX,y:e.clientY,mx:e.clientX,my:e.clientY,left,pointer:e.pointerId,active:false};
+  from={id:a?.startsWith('food')?Number(a.slice(4)):null,x:e.clientX,y:e.clientY,mx:e.clientX,my:e.clientY,left,pointer:e.pointerId,active:false};
  });
  svg.addEventListener('pointermove',e=>{
   if(!from||from.pointer!==e.pointerId)return;
@@ -201,7 +230,7 @@ export function kitchen(parent:HTMLElement, onAction:(action:string,target?:stri
   if(!a.active&&(a.id===null?Math.abs(dx):Math.hypot(dx,dy))<7)return;
   a.mx=e.clientX;a.my=e.clientY;
   if(!a.active){
-   a.active=true;svg.setPointerCapture(e.pointerId);
+   a.active=true;hint.hidden=true;svg.setPointerCapture(e.pointerId);
    if(a.id!==null){const node=nodes[a.id];node.parentElement!.append(node);node.classList.add('k-floating');targets(a.id);frame=requestAnimationFrame(edgePan)}
    else root.classList.add('k-panning');
   }
@@ -214,5 +243,5 @@ export function kitchen(parent:HTMLElement, onAction:(action:string,target?:stri
  svg.addEventListener('lostpointercapture',e=>stop(e,false));
  function feed(i:number){const b=bob[i];b.classList.remove('k-fed');b.getBoundingClientRect();b.classList.add('k-fed')}
  bob.forEach(b=>b.addEventListener('animationend',e=>{if(e.animationName==='k-nod')b.classList.remove('k-fed')}));
- return {draw(state:State,pick:number|null){const entering=root.hidden;root.hidden=state.place!=='home';resetGesture();if(root.hidden){bob.forEach(b=>b.classList.remove('k-fed'));return} s=state;chosen=pick;sync();if(entering){left=0;resize()}},feed};
+ return {draw(state:State,pick:number|null){const entering=root.hidden;root.hidden=state.place!=='home';resetGesture();if(root.hidden){bob.forEach(b=>b.classList.remove('k-fed'));return} s=state;chosen=pick;sync();if(entering){left=0;resize();hint.hidden=false;clearTimeout(hintTimer);hintTimer=window.setTimeout(()=>{hint.hidden=true},3400)}},feed};
 }

@@ -15,7 +15,12 @@ function go(place:Place){s.place=place;selected=null;change('')}
 function action(text:string,fn:()=>void,active?:boolean){const b=document.createElement('button');b.type='button';b.textContent=text;if(active!==undefined)b.setAttribute('aria-pressed',String(active));b.onclick=fn;return b}
 function row(label:string,...elements:HTMLElement[]){const div=document.createElement('div');div.className='row';const t=document.createElement('span');t.textContent=label;div.append(t,...elements);controls.append(div)}
 function placeFood(target:'plate'|'person0'|'person1',foodId=selected){if(foodId===null||!moveFood(s,foodId,target)){note='Ambil makanan dari peti sejuk, letak di pinggan, kemudian hidang.';status.textContent=note;return}selected=target==='plate'?foodId:null;change(target==='plate'?food[foodId]+' ada di pinggan.':food[foodId]+' dah dihidang kepada '+(target==='person0'?'Amin.':'Sara.'));if(target!=='plate')room.feed(target==='person0'?0:1)}
-function interact(a:string,b?:string){if(s.place==='map'&&Object.hasOwn(pins,a)){go(a as Place);return}if(a.startsWith('food')){const i=Number(a.slice(4));if(b==='plate'||b==='person0'||b==='person1'){placeFood(b,i);return}if(!b){selected=i;note=food[i]+' dipilih.';render()}return}if(b)return;
+function interact(a:string,b?:string){
+ if(s.place==='home'&&!b){
+  if(a==='exit'){go('map');return}
+  if(a==='wear'){s.outfits[1]=(s.outfits[1]+1)%clothes.length;change('Pakaian Sara ditukar.');return}
+  if(a==='hat'){s.headwear[1]=(s.headwear[1]+1)%hats.length;change('Aksesori Sara ditukar.');return}
+ }if(s.place==='map'&&Object.hasOwn(pins,a)){go(a as Place);return}if(a.startsWith('food')){const i=Number(a.slice(4));if(b==='plate'||b==='person0'||b==='person1'){placeFood(b,i);return}if(!b){selected=i;note=food[i]+' dipilih.';render()}return}if(b)return;
  if(a==='fridge'){s.fridge=!s.fridge;change(s.fridge?'Peti sejuk dibuka.':'Peti sejuk ditutup.')}
  if(a==='plate')placeFood('plate');
  if(a==='person0'||a==='person1'){const i=Number(a.slice(6));if(selected!==null){placeFood(a);return}person=i;s.people[i]=1-s.people[i];change(s.people[i]?'Watak duduk.':'Watak berdiri.')}
@@ -46,10 +51,11 @@ function render(){const old=document.activeElement;const focus=old instanceof HT
  }else if(s.place==='hana')row('Pintu',action('Ketuk pintu',()=>interact('knock')),action('Beri salam',()=>{s.greeting=true;change('“Waalaikumussalam!” Hana buka pintu.')}));
  else if(s.place==='mosque')row('Rak',action(s.shoes?'Turunkan selipar':'Susun selipar',()=>interact('shoes')));
  else row('Bola',action('Alihkan bola',()=>interact('ball')));
- const isKitchen=s.place==='home';canvas.hidden=isKitchen;id('stage').classList.toggle('kitchen-stage',isKitchen);room.draw(s,selected);
+ const isKitchen=s.place==='home';document.documentElement.classList.toggle('k-play',isKitchen);canvas.hidden=isKitchen;id('stage').classList.toggle('kitchen-stage',isKitchen);room.draw(s,selected);
  if(!isKitchen)three?.draw(s);orient();
  if(focus){const same=[...document.querySelectorAll<HTMLElement>('button,select')].find(x=>(x.id||x.getAttribute('aria-label')||x.textContent)===focus&&!x.hidden);if(same&&!document.contains(old))same.focus({preventScroll:true})}
 }
 canvas.addEventListener('rendered',orient);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&s.place==='home')go('map')});
 id('home').addEventListener('click',()=>go('map'));id('reset').addEventListener('click',()=>{if(confirm('Mula semula dan kosongkan susun atur permainan ini?')){s=fresh();selected=null;person=0;change('Permainan dimulakan semula.')}});
 render();
